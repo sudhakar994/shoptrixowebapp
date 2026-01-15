@@ -1,0 +1,94 @@
+<!-- client-management.component.html -->
+<div class="p-6 bg-gray-50 min-h-screen">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+    <h2 class="text-2xl font-semibold text-gray-800">Client Management</h2>
+    <button pButton label="Add New Client" icon="pi pi-plus" class="mt-3 sm:mt-0 bg-blue-600 border-none hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-lg"></button>
+  </div>
+
+  <!-- Search + Filter -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+    <span class="p-input-icon-left w-full sm:w-1/3">
+      <i class="pi pi-search"></i>
+      <input
+        pInputText
+        type="text"
+        placeholder="Search clients..."
+        [(ngModel)]="searchText"
+        class="w-full"
+      />
+    </span>
+
+    <p-dropdown
+      [options]="statusOptions"
+      [(ngModel)]="selectedStatus"
+      placeholder="Filter by status"
+      class="w-full sm:w-1/4"
+    ></p-dropdown>
+  </div>
+
+  <!-- Client Table -->
+  <p-table
+    [value]="filteredClients()"
+    [paginator]="true"
+    [rows]="5"
+    [rowsPerPageOptions]="[5,10,20]"
+    responsiveLayout="scroll"
+    class="shadow-sm rounded-lg overflow-hidden"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Company</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-client>
+      <tr>
+        <td>{{ client.name }}</td>
+        <td>{{ client.email }}</td>
+        <td>{{ client.company }}</td>
+        <td>
+          <span
+            [ngClass]="{
+              'bg-green-100 text-green-700 px-2 py-1 rounded text-xs': client.status === 'Active',
+              'bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs': client.status === 'Pending',
+              'bg-red-100 text-red-700 px-2 py-1 rounded text-xs': client.status === 'Inactive'
+            }"
+          >
+            {{ client.status }}
+          </span>
+        </td>
+        <td class="flex items-center gap-2">
+          <button
+            pButton
+            icon="pi pi-eye"
+            class="p-button-rounded p-button-text text-blue-500 hover:text-blue-700"
+            (click)="viewClient(client)"
+          ></button>
+          <button
+            pButton
+            icon="pi pi-pencil"
+            class="p-button-rounded p-button-text text-green-500 hover:text-green-700"
+            (click)="editClient(client)"
+          ></button>
+          <button
+            pButton
+            icon="pi pi-trash"
+            class="p-button-rounded p-button-text text-red-500 hover:text-red-700"
+            (click)="deleteClient(client)"
+          ></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <!-- Empty State -->
+  <div *ngIf="filteredClients().length === 0" class="text-center text-gray-500 mt-8">
+    <i class="pi pi-users text-4xl mb-2 text-gray-400"></i>
+    <p>No clients found. Add your first client to get started!</p>
+  </div>
+</div>

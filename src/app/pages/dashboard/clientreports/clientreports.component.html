@@ -1,0 +1,96 @@
+<!-- Filters -->
+<div class="mb-4 flex flex-wrap gap-4 items-center">
+  <input pInputText placeholder="Search client..." [(ngModel)]="searchTerm" (input)="applyFilters()" class="w-64" />
+  <p-dropdown [options]="statusOptions" [(ngModel)]="selectedStatus" placeholder="Filter by status" (onChange)="applyFilters()"></p-dropdown>
+  <p-multiSelect [options]="integrationOptions" [(ngModel)]="selectedIntegrations" placeholder="Filter integrations" (onChange)="applyFilters()"></p-multiSelect>
+  <p-calendar [(ngModel)]="dateRange" selectionMode="range" placeholder="Select report date range" (onSelect)="applyFilters()"></p-calendar>
+</div>
+
+<!-- Client Accordion -->
+<p-accordion *ngFor="let client of filteredClients" [multiple]="true" class="mb-4">
+  <p-accordionTab [header]="client.name + ' (' + client.domains.length + ' domains)'">
+    <button pButton label="Download All Campaign Reports" class="p-button-sm mb-2" icon="pi pi-download" (click)="openBulkDownloadModal(client)"></button>
+
+    <div *ngFor="let domain of client.domains" class="mb-3 p-4 bg-white rounded-xl shadow-sm border border-gray-200">
+      <div class="flex justify-between items-center mb-2">
+        <h4 class="font-semibold">{{ domain.name }}</h4>
+      </div>
+
+      <!-- Integrations -->
+      <div class="flex gap-2 mb-2">
+        <span *ngFor="let i of domain.integrations"
+              class="px-2 py-1 rounded-full text-xs font-medium"
+              [ngClass]="i.connected ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'">
+          <i class="pi" [ngClass]="i.connected ? 'pi-check' : 'pi-times'"></i> {{ i.type }}
+        </span>
+      </div>
+
+      <!-- Campaigns Table -->
+      <table class="w-full text-sm text-gray-600">
+        <thead class="text-gray-700 bg-gray-100">
+          <tr>
+            <th class="p-2 text-left">Campaign Name</th>
+            <th class="p-2 text-left">Type</th>
+            <th class="p-2 text-left">Status</th>
+            <th class="p-2 text-left">Last Report</th>
+            <th class="p-2 text-left">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of domain.campaigns" class="hover:bg-gray-50">
+            <td class="p-2">{{ c.name }}</td>
+            <td class="p-2">{{ c.type }}</td>
+            <td class="p-2">
+              <span [ngClass]="c.status==='Running'?'bg-green-100 text-green-800':'bg-gray-100 text-gray-800'" class="px-2 py-1 rounded-full text-xs font-medium">
+                {{ c.status }}
+              </span>
+            </td>
+            <td class="p-2">{{ c.lastReport || 'No report' }}</td>
+            <td class="p-2 flex gap-2">
+              <button pButton icon="pi pi-eye" class="p-button-sm p-button-text"></button>
+              <button pButton icon="pi pi-file" class="p-button-sm p-button-text" (click)="openDownloadModal(c)"></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </p-accordionTab>
+</p-accordion>
+
+<!-- Single Download Modal -->
+<p-dialog header="Download Report" [(visible)]="showDownloadModal" [modal]="true" [closable]="true" [dismissableMask]="true" [style]="{width: '400px'}">
+  <div class="flex flex-col gap-4">
+    <label>Choose Template</label>
+    <p-dropdown [options]="templates" [(ngModel)]="selectedTemplate" optionLabel="name" placeholder="Select Template"></p-dropdown>
+
+    <label>Choose Format</label>
+    <div class="flex gap-2">
+      <div *ngFor="let f of formats">
+        <p-radioButton name="format" [(ngModel)]="selectedFormat" [value]="f"></p-radioButton>
+        <label>{{ f }}</label>
+      </div>
+    </div>
+
+    <button pButton label="Download" class="p-button-primary mt-2" (click)="downloadReport()"></button>
+  </div>
+</p-dialog>
+
+<!-- Bulk Download Modal -->
+<p-dialog header="Bulk Download Reports" [(visible)]="showBulkDownloadModal" [modal]="true" [closable]="true" [dismissableMask]="true" [style]="{width: '400px'}">
+  <div class="flex flex-col gap-4">
+    <label>Client: {{ bulkSelectedClient?.name }}</label>
+
+    <label>Choose Template</label>
+    <p-dropdown [options]="templates" [(ngModel)]="bulkSelectedTemplate" optionLabel="name" placeholder="Select Template"></p-dropdown>
+
+    <label>Choose Format</label>
+    <div class="flex gap-2">
+      <div *ngFor="let f of formats">
+        <p-radioButton name="bulkFormat" [(ngModel)]="bulkSelectedFormat" [value]="f"></p-radioButton>
+        <label>{{ f }}</label>
+      </div>
+    </div>
+
+    <button pButton label="Download All" class="p-button-primary mt-2" (click)="downloadBulkReport()"></button>
+  </div>
+</p-dialog>

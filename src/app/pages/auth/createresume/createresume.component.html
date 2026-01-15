@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Smart Profile Builder</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/primeng/resources/themes/lara-light-indigo/theme.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/primeng/resources/primeng.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/primeicons/primeicons.css" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  </head>
+  <body class="bg-green-50 min-h-screen flex items-center justify-center">
+    <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-lg p-8 flex flex-col md:flex-row items-center">
+
+      <!-- Left Section -->
+      <div class="md:w-1/2 p-6 flex flex-col gap-6">
+        <div class="bg-white rounded-xl shadow-md p-4 flex items-center gap-4">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Nextjs-logo.svg" alt="Next.js" class="w-10 h-10" />
+          <div>
+            <h3 class="text-lg font-semibold">Next.js</h3>
+            <ul class="text-sm text-gray-600 list-disc ml-4">
+              <li>API Routes</li>
+              <li>Single codebase</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-4 flex items-center gap-4">
+          <img src="https://capacitorjs.com/assets/img/meta/meta-image.png" alt="Capacitor" class="w-10 h-10" />
+          <div>
+            <h3 class="text-lg font-semibold">Capacitor</h3>
+            <ul class="text-sm text-gray-600 list-disc ml-4">
+              <li>Native functionality</li>
+              <li>Cross-platform support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="md:w-1/2 text-center md:text-left mt-8 md:mt-0 px-4">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+          Build Smart Job Profiles<br />with <span class="text-green-600">AI Assistant</span>
+        </h1>
+        <p class="mt-4 text-gray-600 text-lg">Empower your job application journey with resume upload, smart suggestions, and AI-driven enhancements.</p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <button pButton class="p-3 px-6 bg-green-600 text-white rounded-xl hover:bg-green-700 transition">
+            Upload Resume
+          </button>
+          <button pButton class="p-3 px-6 border border-green-600 text-green-600 rounded-xl hover:bg-green-50 transition">
+            Try Smart Builder
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+<div class="flex min-h-screen bg-gray-50 font-sans">
+
+  <!-- Left Sidebar -->
+  <aside class="w-64 bg-[#0c2340] text-white flex flex-col justify-between">
+    <div class="p-6">
+      <h1 class="text-2xl font-bold text-left text-[#ff4c3b] mb-6">AgencyFuse</h1>
+
+      <nav class="space-y-4 text-sm">
+        <div *ngFor="let item of steps; let i = index" class="flex items-center space-x-3">
+          <div
+            class="w-6 h-6 rounded-full text-center font-bold"
+            [ngClass]="{
+              'bg-white text-[#0c2340]': currentStep === i + 1,
+              'bg-gray-400': currentStep !== i + 1
+            }"
+          >
+            {{ i + 1 }}
+          </div>
+          <span [class.font-bold]="currentStep === i + 1">{{ item }}</span>
+        </div>
+        <div class="mt-4 text-green-300 text-sm">
+          <p class="mb-1">RESUME COMPLETENESS:</p>
+          <div class="w-full bg-gray-700 rounded-full h-2">
+            <div class="bg-green-400 h-2 rounded-full" [style.width.%]="45"></div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-6 space-y-2 text-xs text-gray-400">
+      <a href="#" class="hover:underline">Terms & Conditions</a>
+      <a href="#" class="hover:underline">Privacy Policy</a>
+      <a href="#" class="hover:underline">Accessibility</a>
+      <a href="#" class="hover:underline">Contact Us</a>
+      <p class="text-[10px] mt-2">© 2025, Bold Limited. All rights reserved.</p>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-10 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <a href="#" class="text-blue-700 font-medium text-sm">&larr; Go Back</a>
+      <h2 class="text-3xl font-semibold mt-4 text-[#0c2340]">What’s the best way for employers to contact you?</h2>
+      <p class="text-gray-600 mt-2 mb-4">We suggest including an email and phone number.</p>
+      <p class="text-sm text-gray-500 italic mb-6">* indicates a required field</p>
+
+      <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Upload Photo -->
+        <div class="md:col-span-2 flex items-center space-x-6">
+          <div class="w-20 h-20 bg-gray-200 rounded-md flex items-center justify-center text-gray-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M5 3v4a1 1 0 001 1h4M15 3h4a1 1 0 011 1v4m0 8v4a1 1 0 01-1 1h-4m-8 0H5a1 1 0 01-1-1v-4" />
+            </svg>
+          </div>
+          <button type="button" class="text-blue-700 text-sm underline">Upload Photo</button>
+        </div>
+
+        <!-- First Name -->
+        <div>
+          <label class="block text-sm font-semibold text-[#0c2340]">FIRST NAME</label>
+          <input type="text" placeholder="First name"
+                 class="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+
+        <!-- Surname -->
+        <div>
+          <label class="block text-sm font-semibold text-[#0c2340]">SURNAME</label>
+          <input type="text" placeholder="Surname"
+                 class="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label class="block text-sm font-semibold text-[#0c2340]">PHONE</label>
+          <input type="tel" placeholder="+91 22 1234 5677"
+                 class="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-sm font-semibold text-[#0c2340]">EMAIL *</label>
+          <input type="email" placeholder="email@example.com"
+                 class="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+      </form>
+
+      <!-- Optional Additions -->
+      <div class="mt-6 space-x-3">
+        <button class="border border-blue-600 text-blue-600 rounded-full px-4 py-1 text-sm font-medium">Residential address +</button>
+        <button class="border border-blue-600 text-blue-600 rounded-full px-4 py-1 text-sm font-medium">Date of Birth +</button>
+        <button class="border border-blue-600 text-blue-600 rounded-full px-4 py-1 text-sm font-medium">Nationality +</button>
+        <button class="border border-blue-600 text-blue-600 rounded-full px-4 py-1 text-sm font-medium">Marital status +</button>
+      </div>
+
+      <!-- Bottom Buttons -->
+      <div class="flex justify-between mt-10">
+        <button class="border border-blue-600 text-blue-600 px-6 py-2 rounded-full text-lg font-semibold hover:bg-blue-50">Preview</button>
+        <button class="bg-green-700 text-white px-6 py-2 rounded-full text-lg font-semibold hover:bg-green-800">Next: Work history</button>
+      </div>
+    </div>
+  </main>
+</div>

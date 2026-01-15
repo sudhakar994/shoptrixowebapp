@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Verification</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/primeng/resources/themes/saga-blue/theme.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/primeng/resources/primeng.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/primeicons/primeicons.css" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row">
+      <div class="md:w-1/2">
+        <img src="assets/images/bannerhelloemail.png" alt="Banner" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="md:w-1/2 p-8 flex flex-col justify-center">
+        <div class="flex justify-center mb-4">
+          <img src="assets/images/helloemaillogo.png" alt="Logo" class="h-20 md:h-24" />
+        </div>
+
+        <h2 class="text-2xl font-bold text-center mb-6">Email Verification</h2>
+
+        <form [formGroup]="verifyForm" (ngSubmit)="onSubmit()" class="space-y-6">
+          <p class="text-center text-gray-600 text-sm mb-4">
+            Please enter the 6-digit code sent to your email.
+          </p>
+
+          <!-- Verification Code Input with error below -->
+          <div class="space-y-1">
+            <div class="p-float-label">
+              <input id="code" maxlength="6" type="text" pInputText
+                     class="p-inputtext w-full border border-gray-300 rounded-md text-center tracking-widest text-lg"
+                     formControlName="code"
+                     [ngClass]="{
+                       'ng-dirty': verifyForm.get('code')?.value,
+                       'border-red-500': submitted && f['code'].errors
+                     }" />
+              <label for="code">Verification Code</label>
+            </div>
+            <div *ngIf="submitted && f['code'].errors" class="text-red-500 text-sm ml-1">
+              <div *ngIf="f['code'].errors['required']">Verification code is required</div>
+              <div *ngIf="f['code'].errors['minlength']">Code must be 6 digits</div>
+            </div>
+          </div>
+
+          <button type="submit" pButton class="w-full" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Verify</span>
+            <span *ngIf="isLoading" class="flex items-center justify-center">
+              <i class="pi pi-spinner pi-spin mr-2"></i>
+              Verifying...
+            </span>
+          </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+          Didn't receive the code?
+          <a href="#" (click)="resendCode()" class="text-blue-500 hover:underline">Resend</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

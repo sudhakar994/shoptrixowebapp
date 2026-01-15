@@ -1,0 +1,69 @@
+<div class="p-4 bg-gray-50 min-h-screen">
+  <!-- Filters -->
+  <div class="flex gap-3 mb-4 items-center">
+    <input pInputText type="text" placeholder="Search client..." [(ngModel)]="searchTerm" (input)="filterClients()" class="p-inputtext-sm w-64" />
+    <p-dropdown [options]="templates" [(ngModel)]="selectedTemplate" placeholder="Select Template" class="w-48" (onChange)="filterClients()"></p-dropdown>
+    <p-calendar [(ngModel)]="dateRange" selectionMode="range" placeholder="Select date range" dateFormat="yy-mm-dd" (onSelect)="filterClients()" class="w-64"></p-calendar>
+  </div>
+
+  <p-accordion [multiple]="true">
+    <p-accordionTab *ngFor="let client of filteredClients" [header]="client.name + ' (' + client.domains.length + ' domains)'">
+      <div *ngFor="let domain of client.domains" class="p-4 mb-4 bg-white rounded-xl shadow hover:shadow-lg transition duration-300 border border-gray-200">
+        <div class="flex justify-between items-center mb-2">
+          <h4 class="font-semibold">{{ domain.name }} <span class="px-2 py-1 rounded-full text-xs font-semibold" [ngClass]="getStatusClass(domain)">{{ domain.status }}</span></h4>
+        </div>
+
+        <!-- Integrations -->
+        <div class="flex gap-2 mb-3">
+          <span *ngFor="let i of domain.integrations" class="px-2 py-1 rounded-full text-xs font-medium" [ngClass]="i.connected ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'">
+            {{ i.type }}
+          </span>
+        </div>
+
+        <!-- Campaigns Table -->
+        <table class="w-full text-sm text-gray-600">
+          <thead class="text-gray-700 bg-gray-100">
+            <tr>
+              <th class="p-2 text-left">Campaign</th>
+              <th class="p-2 text-left">Type</th>
+              <th class="p-2 text-left">Status</th>
+              <th class="p-2 text-left">Last Report</th>
+              <th class="p-2 text-left">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of domain.campaigns" class="hover:bg-gray-50">
+              <td class="p-2">{{ c.name }}</td>
+              <td class="p-2">{{ c.type }}</td>
+              <td class="p-2">{{ c.status }}</td>
+              <td class="p-2">{{ c.lastReport || 'No report' }}</td>
+              <td class="p-2">
+                <button pButton type="button" label="Preview" icon="pi pi-eye" class="p-button-sm p-button-outlined" (click)="openPreview(client, domain, c)"></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </p-accordionTab>
+  </p-accordion>
+
+  <!-- Report Preview Dialog -->
+  <p-dialog header="Report Preview" [(visible)]="showPreviewDialog" [style]="{ width: '700px' }" modal>
+    <div *ngIf="previewData">
+      <h3 class="font-semibold mb-2">{{ previewData.client.name }} - {{ previewData.campaign.name }}</h3>
+      <p>Domain: {{ previewData.domain.name }}</p>
+      <p>Status: {{ previewData.campaign.status }}</p>
+
+      <!-- KPI Charts -->
+      <div class="grid grid-cols-3 gap-4 mt-4">
+        <p-chart type="doughnut" [data]="{ labels:['Impressions','Clicks'], datasets:[{ data:[1200, 300], backgroundColor:['#4CAF50','#2196F3'] }] }" style="height:150px"></p-chart>
+        <p-chart type="doughnut" [data]="{ labels:['CTR','Conversions'], datasets:[{ data:[45, 12], backgroundColor:['#FF9800','#F44336'] }] }" style="height:150px"></p-chart>
+        <p-chart type="doughnut" [data]="{ labels:['Reach','Engagement'], datasets:[{ data:[800, 400], backgroundColor:['#9C27B0','#03A9F4'] }] }" style="height:150px"></p-chart>
+      </div>
+
+      <div class="mt-4 flex justify-end">
+        <button pButton type="button" label="Download Report" icon="pi pi-download" class="p-button-sm p-button-success" (click)="downloadReport()"></button>
+      </div>
+    </div>
+  </p-dialog>
+</div>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up Page</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/primeng/resources/themes/saga-blue/theme.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/primeng/resources/primeng.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/primeicons/primeicons.css" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row">
+      <div class="md:w-1/2">
+        <img src="assets/images/bannerhelloemail.png" alt="Banner" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="md:w-1/2 p-8 flex flex-col justify-center">
+        <div class="flex justify-center mb-4">
+          <img src="assets/images/helloemaillogo.png" alt="Logo" class="h-20 md:h-24" />
+        </div>
+
+        <h2 class="text-2xl font-bold text-center mb-6">Create Account</h2>
+
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+          <!-- Full Name Field -->
+          <div class="space-y-1">
+            <div class="p-float-label">
+              <input id="name" type="text" pInputText class="w-full border border-gray-300 rounded-md" 
+                     formControlName="name" [ngClass]="{'border-red-500': submitted && f['name'].errors}" />
+              <label for="name">Full Name</label>
+            </div>
+            <div *ngIf="submitted && f['name'].errors" class="text-red-500 text-sm ml-1">
+              <div *ngIf="f['name'].errors['required']">Name is required</div>
+              <div *ngIf="f['name'].errors['minlength']">Name must be at least 3 characters</div>
+            </div>
+          </div>
+
+          <!-- Email Field -->
+          <div class="space-y-1">
+            <div class="p-float-label">
+              <input id="email" type="email" pInputText class="w-full border border-gray-300 rounded-md" 
+                     formControlName="email" [ngClass]="{'border-red-500': submitted && f['email'].errors}" />
+              <label for="email">Email</label>
+            </div>
+            <div *ngIf="submitted && f['email'].errors" class="text-red-500 text-sm ml-1">
+              <div *ngIf="f['email'].errors['required']">Email is required</div>
+              <div *ngIf="f['email'].errors['email']">Email must be a valid email address</div>
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="space-y-1">
+            <div class="p-float-label">
+              <input id="password" type="password" pInputText class="w-full border border-gray-300 rounded-md" 
+                     formControlName="password" [ngClass]="{'border-red-500': submitted && f['password'].errors}" />
+              <label for="password">Password</label>
+            </div>
+            <div *ngIf="submitted && f['password'].errors" class="text-red-500 text-sm ml-1">
+              <div *ngIf="f['password'].errors['required']">Password is required</div>
+              <div *ngIf="f['password'].errors['minlength']">Password must be at least 6 characters</div>
+            </div>
+          </div>
+
+          <!-- Role Field -->
+          <div class="space-y-1">
+            <div class="p-float-label">
+              <p-dropdown 
+                inputId="role"
+                [options]="roles" 
+                optionLabel="label" 
+                formControlName="role"
+                class="w-full border border-gray-300 rounded-md"
+                [ngClass]="{'p-invalid': submitted && f['role'].errors}"
+                placeholder="Select Role">
+              </p-dropdown>
+              <label for="role">I am a</label>
+            </div>
+            <div *ngIf="submitted && f['role'].errors" class="text-red-500 text-sm ml-1">
+              <div *ngIf="f['role'].errors['required']">Role is required</div>
+            </div>
+          </div>
+
+          <!-- Terms Checkbox -->
+          <div class="space-y-1">
+            <div class="flex items-center text-sm">
+              <input type="checkbox" class="mr-2" id="terms" formControlName="terms" />
+              <label for="terms">I agree to the <a href="#" class="text-blue-500 hover:underline">Terms and Conditions</a></label>
+            </div>
+            <div *ngIf="submitted && f['terms'].errors" class="text-red-500 text-sm ml-1">
+              <div *ngIf="f['terms'].errors['required']">You must accept the terms and conditions</div>
+            </div>
+          </div>
+
+          <button type="submit" pButton class="w-full" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Sign Up</span>
+            <span *ngIf="isLoading" class="flex items-center justify-center">
+              <i class="pi pi-spinner pi-spin mr-2"></i>
+              Onboarding...
+            </span>
+          </button>
+        </form>
+
+        <div class="my-6 flex items-center justify-center">
+          <span class="text-gray-400 text-sm">OR</span>
+        </div>
+
+        <button class="w-full flex items-center justify-center gap-2 border border-gray-300 p-2 rounded-md hover:bg-gray-100 transition">
+          <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google icon" class="w-5 h-5" />
+          <span class="text-sm">Sign up with Google</span>
+        </button>
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+          Already have an account?
+          <a routerLink="/auth/login" class="text-blue-500 hover:underline">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

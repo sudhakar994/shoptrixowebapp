@@ -1,0 +1,64 @@
+/* You can add global styles to this file, and also import other style files */
+@use './tailwind.css';
+@use './assets/layout/layout.scss';
+@use 'primeicons/primeicons.css';
+@use './assets/demo/demo.scss';
+/* =========================================
+   Global form field styling (PrimeNG + Tailwind)
+   ========================================= */
+
+/* Target all PrimeNG input types */
+/* =========================================
+   Global form field styling (PrimeNG + Tailwind compatible)
+   ========================================= */
+
+/* =========================================
+   Global form field styling (PrimeNG + Tailwind compatible)
+   ========================================= */
+
+/* Base (default) style — 2px solid blue border */
+input[pInputText],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="select"],
+textarea[pInputTextarea],
+select,
+.p-inputtext {
+  border: 2px solid #4338ca; /* indigo-500 (blue border by default) */
+  border-radius: 0.375rem;   /* rounded-md */
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.2s ease-in-out;
+  outline: none;
+  background-color: white;
+}
+
+/* Focused state — reinforce blue border (optional visual consistency) */
+input[pInputText]:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea[pInputTextarea]:focus,
+select:focus,
+.p-inputtext:focus {
+  border: 2px solid #4338ca; /* slightly deeper indigo shade on focus */
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); /* subtle glow */
+}
+
+/* Error state — red border */
+input[pInputText].ng-invalid.ng-touched,
+input[type="text"].ng-invalid.ng-touched,
+input[type="email"].ng-invalid.ng-touched,
+input[type="password"].ng-invalid.ng-touched,
+textarea[pInputTextarea].ng-invalid.ng-touched,
+select.ng-invalid.ng-touched,
+.p-inputtext.ng-invalid.ng-touched {
+  border-color: #ef4444; /* red-500 */
+  box-shadow: none;
+}
+
+/* Optional: Float label consistency */
+.p-float-label label {
+  color: #4076c2; /* gray-600 */
+}

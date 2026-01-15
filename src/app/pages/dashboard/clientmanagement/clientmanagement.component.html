@@ -1,0 +1,492 @@
+<div class="p-6 md:p-10 bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen font-inter">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-10">
+    <div class="flex items-center gap-3 mb-4 sm:mb-0">
+      <div class="p-3 bg-blue-600 rounded-xl shadow-lg">
+        <i class="pi pi-users text-white text-2xl"></i>
+      </div>
+      <div>
+        <h2 class="text-3xl font-bold text-gray-800">Client Management</h2>
+        <p class="text-sm text-gray-500">Overview of your clients, integrations & reports</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <!-- Integration filter -->
+      <div class="flex items-center gap-2">
+        <label class="text-sm text-gray-600">Filter:</label>
+        <select pInputText [(ngModel)]="integrationFilter" (change)="setIntegrationFilter(integrationFilter)"
+                class="px-3 py-2 rounded-lg border border-gray-200 bg-white">
+          <option value="all">All Campaigns</option>
+          <option value="ga4">GA4 Connected</option>
+          <option value="meta">Meta Connected</option>
+          <option value="gsc">GSC Connected</option>
+        </select>
+      </div>
+
+      <button
+        pButton
+        label="Add New Client"
+        icon="pi pi-plus"
+        class="bg-gradient-to-r from-blue-600 to-blue-700 border-none hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 rounded-xl shadow-md transition-all duration-300 flex items-center gap-2"
+        (click)="addNewClient()"
+      ></button>
+    </div>
+  </div>
+
+  <!-- 🌟 Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-xl p-5 shadow-md border-l-4 border-blue-500">
+      <div class="flex justify-between items-center">
+        <div>
+          <p class="text-gray-500 text-sm">Total Clients</p>
+          <h3 class="text-2xl font-bold text-gray-800">{{ clients.length }}</h3>
+        </div>
+        <div class="p-3 bg-blue-50 rounded-lg">
+          <i class="pi pi-users text-blue-600"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow-md border-l-4 border-green-500">
+      <div class="flex justify-between items-center">
+        <div>
+          <p class="text-gray-500 text-sm">Active Integrations</p>
+          <h3 class="text-2xl font-bold text-gray-800">{{ getActiveIntegrationsCount() }}</h3>
+        </div>
+        <div class="p-3 bg-green-50 rounded-lg">
+          <i class="pi pi-check-circle text-green-600"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow-md border-l-4 border-purple-500">
+      <div class="flex justify-between items-center">
+        <div>
+          <p class="text-gray-500 text-sm">Recent Reports</p>
+          <h3 class="text-2xl font-bold text-gray-800">{{ getRecentReportsCount() }}</h3>
+        </div>
+        <div class="p-3 bg-purple-50 rounded-lg">
+          <i class="pi pi-chart-line text-purple-600"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow-md border-l-4 border-indigo-500">
+      <div class="flex justify-between items-center">
+        <div>
+          <p class="text-gray-500 text-sm">Total Campaigns</p>
+          <h3 class="text-2xl font-bold text-gray-800">{{ getTotalCampaignsCount() }}</h3>
+        </div>
+        <div class="p-3 bg-indigo-50 rounded-lg">
+          <i class="pi pi-briefcase text-indigo-600"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📊 Table Section -->
+  <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+    <!-- Table Header + Search -->
+    <div class="p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+      <h3 class="text-lg font-semibold text-gray-800 flex items-center gap-2">
+        <i class="pi pi-database text-blue-500"></i> All Clients
+      </h3>
+
+      <!-- Beautiful Search Bar -->
+      <div class="relative w-full sm:w-72">
+        <input
+          type="text"
+          pInputText
+          placeholder="Search clients..."
+          [(ngModel)]="searchTerm"
+          (input)="filterClients()"
+          class="pl-10 pr-4 py-2.5 w-full rounded-xl bg-blue-50 border border-blue-200 focus:ring-2 focus:ring-blue-400 focus:outline-none transition-all placeholder-gray-400 text-gray-700 shadow-sm"
+        />
+        <div class="absolute right-2 top-2">
+          <button
+            pButton
+            icon="pi pi-times"
+            *ngIf="searchTerm"
+            class="p-button-text p-button-rounded text-gray-500 hover:text-red-500"
+            (click)="searchTerm=''; filterClients()"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table with row expansion for campaigns -->
+    <p-table
+      [value]="filteredClients"
+      responsiveLayout="scroll"
+      class="p-datatable-sm"
+      [paginator]="true"
+      [rows]="5"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      dataKey="id"
+    >
+      <!-- Header -->
+      <ng-template pTemplate="header">
+        <tr class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white text-sm uppercase tracking-wide">
+          <th style="width: 48px;"></th>
+          <th class="p-4 text-left font-extrabold">Client Name</th>
+          <th class="p-4 text-left font-extrabold">Integrations</th>
+          <th class="p-4 text-left font-extrabold">Last Report</th>
+          <th class="p-4 text-left font-extrabold">Status</th>
+          <th class="p-4 text-center font-extrabold">Action</th>
+        </tr>
+      </ng-template>
+
+      <!-- Body -->
+      <ng-template pTemplate="body" let-client let-rowIndex="rowIndex">
+        <tr class="hover:bg-blue-50 transition duration-200 border-b border-gray-100">
+          <!-- Expand toggle -->
+          <td class="p-3 text-center">
+            <button pButton type="button" class="p-button-text p-button-rounded text-gray-600"
+                    (click)="toggleExpand(client)">
+              <i class="pi" [ngClass]="expandedClients[client.id] ? 'pi-chevron-down' : 'pi-chevron-right'"></i>
+            </button>
+          </td>
+
+          <!-- Client Info -->
+          <td class="p-4 font-medium text-gray-800 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center shadow-md">
+              <span class="text-white font-semibold">{{ getInitials(client.name) }}</span>
+            </div>
+            <div>
+              <div class="font-semibold text-gray-800">{{ client.name }}</div>
+              <div class="text-xs text-gray-500">{{ client.email || 'No email' }}</div>
+            </div>
+          </td>
+
+          <!-- Integrations (client-level summary) -->
+          <td class="p-4">
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium"
+                   [ngClass]="client.ga4 ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'">
+                <i class="pi" [ngClass]="client.ga4 ? 'pi-check' : 'pi-times'"></i>
+                <span>GA4</span>
+              </div>
+              <div class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium"
+                   [ngClass]="client.meta ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800'">
+                <i class="pi" [ngClass]="client.meta ? 'pi-check' : 'pi-times'"></i>
+                <span>Meta</span>
+              </div>
+              <div class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium"
+                   [ngClass]="client.gsc ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800'">
+                <i class="pi" [ngClass]="client.gsc ? 'pi-check' : 'pi-times'"></i>
+                <span>GSC</span>
+              </div>
+            </div>
+          </td>
+
+          <!-- Last Report -->
+          <td class="p-4 text-gray-700">
+            <div class="font-medium">{{ client.lastReport || 'No reports' }}</div>
+            <div class="text-xs text-gray-500">Last updated</div>
+          </td>
+
+          <!-- Status -->
+          <td class="p-4">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold" [ngClass]="getStatusClass(client)">
+              {{ getClientStatus(client) }}
+            </span>
+          </td>
+
+          <!-- Actions -->
+          <td class="p-4">
+            <div class="flex justify-center gap-2">
+              <button pButton class="!p-0 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 text-white w-9 h-9 flex items-center justify-center shadow-md"
+                      pTooltip="View Client" tooltipPosition="top" (click)="viewCampaignReport(client, client.campaigns?.[0])">
+                <i class="pi pi-eye text-sm"></i>
+              </button>
+
+              <button pButton class="!p-0 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white w-9 h-9 flex items-center justify-center shadow-md"
+                      pTooltip="Edit Client" tooltipPosition="top" (click)="editClient(client)">
+                <i class="pi pi-pencil text-sm"></i>
+              </button>
+
+              <button pButton class="!p-0 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white w-9 h-9 flex items-center justify-center shadow-md"
+                      pTooltip="View Reports (Client)" tooltipPosition="top" (click)="viewCampaignReport(client, client.campaigns?.[0])">
+                <i class="pi pi-chart-line text-sm"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Row expansion: campaigns -->
+        <tr *ngIf="expandedClients[client.id]">
+          <td colspan="6" class="bg-white border-b border-gray-100">
+            <div class="p-4 bg-blue-50 rounded-b-2xl">
+              <div class="flex items-center justify-between mb-4">
+                <div class="text-sm text-gray-600">Campaigns for <span class="font-semibold">{{ client.name }}</span></div>
+                <div class="text-sm text-gray-600">Campaigns: <span class="font-semibold">{{ client.campaigns?.length || 0 }}</span></div>
+              </div>
+
+              <!-- Campaigns table -->
+              <div class="overflow-x-auto">
+                <table class="min-w-full bg-white rounded-lg border border-gray-200">
+                  <thead class="bg-white border-b border-gray-100">
+                    <tr>
+                      <th class="p-3 text-left text-sm text-gray-700">Campaign</th>
+                      <th class="p-3 text-left text-sm text-gray-700">Domain</th>
+                      <th class="p-3 text-left text-sm text-gray-700">Integrations</th>
+                      <th class="p-3 text-left text-sm text-gray-700">Metrics</th>
+                      <th class="p-3 text-left text-sm text-gray-700">Health / Last Sync</th>
+                      <th class="p-3 text-center text-sm text-gray-700">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let camp of client.campaigns" class="border-t border-gray-100 hover:bg-blue-50">
+                      <td class="p-3 text-gray-800 font-medium">{{ camp.name }}</td>
+                      <td class="p-3 text-gray-700">{{ camp.domain }}</td>
+                      <td class="p-3">
+                        <div class="flex gap-2">
+                          <div class="px-2 py-1 rounded-full text-xs font-medium" [ngClass]="getIntegrationBadgeClass(camp.integrations.ga4)">
+                            <i class="pi" [ngClass]="camp.integrations.ga4 ? 'pi-check' : 'pi-times'"></i>
+                            <span class="ml-1">GA4</span>
+                          </div>
+                          <div class="px-2 py-1 rounded-full text-xs font-medium" [ngClass]="getIntegrationBadgeClass(camp.integrations.meta)">
+                            <i class="pi" [ngClass]="camp.integrations.meta ? 'pi-check' : 'pi-times'"></i>
+                            <span class="ml-1">Meta</span>
+                          </div>
+                          <div class="px-2 py-1 rounded-full text-xs font-medium" [ngClass]="getIntegrationBadgeClass(camp.integrations.gsc)">
+                            <i class="pi" [ngClass]="camp.integrations.gsc ? 'pi-check' : 'pi-times'"></i>
+                            <span class="ml-1">GSC</span>
+                          </div>
+                        </div>
+                      </td>
+
+                      <td class="p-3 text-gray-700">
+                        <div class="text-sm font-semibold">{{ camp.metrics.impressions | number }} impressions</div>
+                        <div class="text-xs text-gray-500">{{ camp.metrics.clicks | number }} clicks • CTR {{ camp.metrics.ctr }}%</div>
+                      </td>
+
+                      <td class="p-3">
+                        <div class="flex items-center gap-3">
+                          <div class="px-2 py-1 rounded-full text-xs font-semibold" [ngClass]="getHealthBadgeClass(camp.syncStatus)">
+                            {{ healthLabel(camp.syncStatus) }}
+                          </div>
+                          <div class="text-xs text-gray-500">
+                            <div *ngIf="camp.lastSynced">Synced {{ camp.lastSynced | date:'short' }}</div>
+                            <div *ngIf="!camp.lastSynced">Never synced</div>
+                          </div>
+                        </div>
+                      </td>
+
+                      <td class="p-3 text-center">
+                        <div class="flex items-center justify-center gap-2">
+                          <button pButton type="button" class="p-button-sm p-button-outlined" (click)="syncCampaign(client, camp)" pTooltip="Sync Campaign">🔄 Sync</button>
+                          <button pButton type="button" class="p-button-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white" (click)="viewCampaignReport(client, camp)">View Reports</button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr *ngIf="!client.campaigns || client.campaigns.length === 0">
+                      <td colspan="6" class="p-4 text-center text-gray-500">No campaigns for this client yet</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <!-- Footer (pagination is managed by p-table) -->
+    </p-table>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="clients.length === 0" class="text-center py-12">
+    <div class="max-w-md mx-auto">
+      <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
+        <i class="pi pi-users text-4xl text-blue-500"></i>
+      </div>
+      <h3 class="text-xl font-semibold text-gray-800 mb-2">No clients yet</h3>
+      <p class="text-gray-500 mb-6">Add your first client to start managing their integrations and reports.</p>
+      <button pButton label="Add Your First Client" icon="pi pi-plus"
+              class="bg-gradient-to-r from-blue-600 to-blue-700 border-none hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 rounded-xl shadow-md"
+              (click)="addNewClient()"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Client Dialog -->
+<p-dialog
+  [(visible)]="ishowAddClient"
+  [style]="{ width: '750px', 'max-width': '95vw', 'max-height': '90vh' }"
+  header="Add New Client"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [dismissableMask]="true"
+  [closable]="true"
+  class="rounded-2xl shadow-2xl client-dialog"
+  [breakpoints]="{'960px': '90vw', '640px': '95vw'}"
+  styleClass="custom-dialog"
+>
+  <ng-template #header>
+    <div class="flex items-center gap-3 py-2">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-md">
+        <i class="pi pi-user-plus text-white text-lg"></i>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-gray-800 m-0">Add New Client</h2>
+        <p class="text-sm text-gray-500 m-0">Fill in the details to create a new client profile</p>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template #content>
+    <form [formGroup]="clientForm" (ngSubmit)="saveClient()" class="flex flex-col gap-6 py-2 max-h-[65vh] overflow-y-auto custom-scrollbar px-1">
+
+      <!-- Client Information Card -->
+      <div class="bg-gradient-to-br from-white to-blue-50 rounded-2xl p-6 shadow-sm border border-blue-100">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
+            <i class="pi pi-user text-blue-600 text-sm"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-800 m-0">Client Information</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Full Name -->
+          <div class="space-y-2">
+            <label for="name" class="block text-sm font-medium text-gray-700">
+              Full Name <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <input id="name" type="text" pInputText formControlName="name" placeholder="Enter client's full name"
+                     class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all duration-200 bg-white"
+                     [ngClass]="{ 'border-red-500 ring-2 ring-red-200': submitted && f['name'].errors, 'border-green-500': submitted && !f['name'].errors }" />
+              <i class="pi absolute right-3 top-1/2 transform -translate-y-1/2 text-sm"
+                 [ngClass]="{ 'pi-times text-red-500': submitted && f['name'].errors, 'pi-check text-green-500': submitted && !f['name'].errors, 'pi-user text-gray-400': !submitted }"></i>
+            </div>
+            <div *ngIf="submitted && f['name'].errors" class="text-red-500 text-xs flex items-center gap-1">
+              <i class="pi pi-exclamation-triangle"></i>
+              <span *ngIf="f['name'].errors['required']">Name is required</span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="space-y-2">
+            <label for="email" class="block text-sm font-medium text-gray-700">
+              Email Address <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <input id="email" type="email" pInputText formControlName="email" placeholder="client@company.com"
+                     class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all duration-200 bg-white"
+                     [ngClass]="{ 'border-red-500 ring-2 ring-red-200': submitted && f['email'].errors, 'border-green-500': submitted && !f['email'].errors }" />
+              <i class="pi pi-envelope absolute right-3 top-1/2 transform -translate-y-1/2 text-sm"
+                 [ngClass]="{ 'text-red-500': submitted && f['email'].errors, 'text-green-500': submitted && !f['email'].errors, 'text-gray-400': !submitted }"></i>
+            </div>
+            <div *ngIf="submitted && f['email'].errors" class="text-red-500 text-xs flex items-center gap-1">
+              <i class="pi pi-exclamation-triangle"></i>
+              <span *ngIf="f['email'].errors['required']">Email is required</span>
+              <span *ngIf="f['email'].errors['email']">Enter a valid email address</span>
+            </div>
+          </div>
+
+          <!-- Company Name -->
+          <div class="md:col-span-2 space-y-2">
+            <label for="company" class="block text-sm font-medium text-gray-700">Company Name</label>
+            <div class="relative">
+              <input id="company" type="text" pInputText formControlName="company" placeholder="Enter company name"
+                     class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all duration-200 bg-white" />
+              <i class="pi pi-building absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Integrations Section (client-level toggles) -->
+      <div class="bg-gradient-to-br from-white to-purple-50 rounded-2xl p-6 shadow-sm border border-purple-100">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center">
+            <i class="pi pi-plug text-purple-600 text-sm"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-800 m-0">Connect Integrations (Client-level)</h3>
+        </div>
+
+        <p class="text-sm text-gray-600 mb-4">These toggles are client-level defaults. Campaigns can have their own integration selections too.</p>
+        <div class="flex gap-3">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" formControlName="ga4Connected" /> <span class="text-sm">GA4</span>
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="checkbox" formControlName="metaConnected" /> <span class="text-sm">Meta</span>
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="checkbox" formControlName="gscConnected" /> <span class="text-sm">GSC</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Campaigns Section (dynamic FormArray) -->
+      <div class="bg-gradient-to-br from-white to-indigo-50 rounded-2xl p-6 shadow-sm border border-indigo-100">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center">
+              <i class="pi pi-briefcase text-indigo-600 text-sm"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-800 m-0">Campaigns</h3>
+          </div>
+          <button pButton type="button" class="p-button-sm" (click)="addCampaignToForm()" label="+ Add Campaign"></button>
+        </div>
+
+        <div class="grid gap-4">
+          <div formArrayName="campaigns" *ngFor="let campCtrl of campaignsFormArray.controls; let i = index" class="p-4 rounded-xl bg-white border border-gray-100">
+            <div [formGroupName]="i" class="grid grid-cols-1 lg:grid-cols-3 gap-3 items-end">
+              <div>
+                <label class="text-xs text-gray-600">Campaign Name <span class="text-red-500">*</span></label>
+                <input pInputText formControlName="name" placeholder="e.g. Summer Promo" class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+              </div>
+
+              <div>
+                <label class="text-xs text-gray-600">Domain <span class="text-red-500">*</span></label>
+                <input pInputText formControlName="domain" placeholder="example.com" class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+              </div>
+
+              <div>
+                <label class="text-xs text-gray-600">Integrations</label>
+                <div class="flex gap-2 items-center">
+                  <label class="flex items-center gap-2"><input type="checkbox" formControlName="ga4" /> <span class="text-sm">GA4</span></label>
+                  <label class="flex items-center gap-2"><input type="checkbox" formControlName="meta" /> <span class="text-sm">Meta</span></label>
+                  <label class="flex items-center gap-2"><input type="checkbox" formControlName="gsc" /> <span class="text-sm">GSC</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end mt-3 gap-2">
+              <button pButton type="button" class="p-button-text" (click)="removeCampaignFromForm(i)">Remove</button>
+            </div>
+          </div>
+
+          <div *ngIf="campaignsFormArray.length === 0" class="text-gray-500 text-sm">No campaigns. Add one to start.</div>
+        </div>
+      </div>
+    </form>
+  </ng-template>
+
+  <!-- Footer -->
+  <ng-template #footer>
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-gray-100">
+      <div class="text-sm text-gray-500 flex items-center gap-2">
+        <i class="pi pi-info-circle text-blue-500"></i>
+        <span>All fields marked with <span class="text-red-500">*</span> are required</span>
+      </div>
+
+      <div class="flex gap-3 w-full sm:w-auto">
+        <button pButton label="Cancel" icon="pi pi-times" class="p-button-text text-gray-600 hover:text-gray-800 hover:bg-gray-100 px-4 py-2 rounded-lg transition-colors w-full sm:w-auto" (click)="ishowAddClient = false"></button>
+
+        <button pButton label="Save Client" icon="pi pi-save"
+                class="bg-gradient-to-r from-blue-500 to-blue-600 border-none text-white px-6 py-2 rounded-lg font-semibold shadow-md hover:shadow-lg hover:from-blue-600 hover:to-blue-700 transition-all duration-300 w-full sm:w-auto"
+                (click)="saveClient()"></button>
+      </div>
+    </div>
+  </ng-template>
+</p-dialog>

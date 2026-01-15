@@ -1,0 +1,394 @@
+<div class="min-h-screen bg-gray-50/50 p-6">
+  <!-- Header Section -->
+  <div class="max-w-7xl mx-auto mb-8">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">Marketing Report Templates</h1>
+        <p class="text-gray-600 mt-2">Comprehensive reports for all your marketing channels</p>
+      </div>
+      <div class="mt-4 lg:mt-0">
+        <button pButton 
+                icon="pi pi-plus" 
+                label="Create New Report" 
+                class="p-button-primary bg-blue-600 border-blue-600">
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Template Grid -->
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <ng-container *ngFor="let template of templates">
+        <p-card class="h-full cursor-pointer transition-all duration-300 hover:shadow-lg hover:scale-105 border-0"
+                (click)="previewTemplate(template.id)">
+          <div class="flex flex-col h-full">
+            <!-- Template Header -->
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <span class="text-xs font-semibold px-2 py-1 rounded-full bg-blue-100 text-blue-700">
+                  {{template.category}}
+                </span>
+              </div>
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center" 
+                   [class]="'bg-gradient-to-r ' + template.gradient">
+                <i [class]="template.icon + ' text-white text-sm'"></i>
+              </div>
+            </div>
+
+            <!-- Template Content -->
+            <div class="flex-grow">
+              <h3 class="font-semibold text-gray-900 text-lg mb-2">{{template.name}}</h3>
+              <p class="text-gray-600 text-sm mb-4">{{template.desc}}</p>
+              
+              <!-- Features -->
+              <div class="mb-4">
+                <div *ngFor="let feature of template.features" 
+                     class="text-xs text-gray-500 flex items-center mb-1">
+                  <i class="pi pi-check-circle text-green-500 mr-2"></i>
+                  {{feature}}
+                </div>
+              </div>
+            </div>
+
+            <!-- Template Footer -->
+            <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+              <div class="flex -space-x-2">
+                <img *ngFor="let avatar of template.avatars" 
+                     [src]="avatar" 
+                     class="w-8 h-8 rounded-full border-2 border-white">
+              </div>
+              <span class="text-blue-600 text-sm font-medium">Preview →</span>
+            </div>
+          </div>
+        </p-card>
+      </ng-container>
+    </div>
+
+    <!-- Platform Integration Status -->
+    <p-card class="mb-8 border-0 shadow-sm">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-semibold text-gray-900">Connected Platforms</h2>
+        <span class="text-sm text-gray-500">All data sources available</span>
+      </div>
+      
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+        <div class="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+          <i class="pi pi-google text-red-600 text-2xl mb-2"></i>
+          <div class="text-sm font-medium text-gray-900">Google Ads</div>
+          <div class="text-xs text-green-600">Connected</div>
+        </div>
+        
+        <div class="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+          <i class="pi pi-facebook text-blue-600 text-2xl mb-2"></i>
+          <div class="text-sm font-medium text-gray-900">Meta Ads</div>
+          <div class="text-xs text-green-600">Connected</div>
+        </div>
+        
+        <div class="text-center p-4 bg-green-50 rounded-lg border border-green-200">
+          <i class="pi pi-chart-line text-green-600 text-2xl mb-2"></i>
+          <div class="text-sm font-medium text-gray-900">Google Analytics</div>
+          <div class="text-xs text-green-600">Connected</div>
+        </div>
+        
+        <div class="text-center p-4 bg-teal-50 rounded-lg border border-teal-200">
+          <i class="pi pi-search text-teal-600 text-2xl mb-2"></i>
+          <div class="text-sm font-medium text-gray-900">SEO Tools</div>
+          <div class="text-xs text-green-600">Connected</div>
+        </div>
+        
+        <div class="text-center p-4 bg-cyan-50 rounded-lg border border-cyan-200">
+          <i class="pi pi-envelope text-cyan-600 text-2xl mb-2"></i>
+          <div class="text-sm font-medium text-gray-900">Email Platform</div>
+          <div class="text-xs text-green-600">Connected</div>
+        </div>
+        
+        <div class="text-center p-4 bg-pink-50 rounded-lg border border-pink-200">
+          <i class="pi pi-share-alt text-pink-600 text-2xl mb-2"></i>
+          <div class="text-sm font-medium text-gray-900">Social Media</div>
+          <div class="text-xs text-green-600">Connected</div>
+        </div>
+        
+        <div class="text-center p-4 bg-orange-50 rounded-lg border border-orange-200">
+          <i class="pi pi-shopping-cart text-orange-600 text-2xl mb-2"></i>
+          <div class="text-sm font-medium text-gray-900">E-commerce</div>
+          <div class="text-xs text-green-600">Connected</div>
+        </div>
+      </div>
+    </p-card>
+
+    <!-- Quick Performance Overview -->
+    <p-card class="border-0 shadow-sm">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-semibold text-gray-900">Cross-Platform Performance</h2>
+        <span class="text-sm text-gray-500">Last 30 days overview</span>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Total Performance -->
+        <div class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-lg p-4 text-white">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-medium opacity-90">Total Revenue</span>
+            <i class="pi pi-arrow-up text-green-300"></i>
+          </div>
+          <div class="text-2xl font-bold mb-1">$125,430</div>
+          <div class="text-sm opacity-80">+15.2% vs target</div>
+          <p-progressBar [value]="104" class="mt-2" [showValue]="false" styleClass="h-1"></p-progressBar>
+        </div>
+
+        <!-- Total Spend -->
+        <div class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-lg p-4 text-white">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-medium opacity-90">Total Spend</span>
+            <i class="pi pi-arrow-up text-green-300"></i>
+          </div>
+          <div class="text-2xl font-bold mb-1">$45,200</div>
+          <div class="text-sm opacity-80">+7.6% vs target</div>
+          <p-progressBar [value]="107" class="mt-2" [showValue]="false" styleClass="h-1"></p-progressBar>
+        </div>
+
+        <!-- ROAS -->
+        <div class="bg-gradient-to-r from-purple-500 to-pink-600 rounded-lg p-4 text-white">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-medium opacity-90">Overall ROAS</span>
+            <i class="pi pi-arrow-up text-green-300"></i>
+          </div>
+          <div class="text-2xl font-bold mb-1">4.2x</div>
+          <div class="text-sm opacity-80">+10.5% vs target</div>
+          <p-progressBar [value]="110" class="mt-2" [showValue]="false" styleClass="h-1"></p-progressBar>
+        </div>
+
+        <!-- Conversions -->
+        <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-lg p-4 text-white">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-medium opacity-90">Total Conversions</span>
+            <i class="pi pi-arrow-up text-green-300"></i>
+          </div>
+          <div class="text-2xl font-bold mb-1">1,250</div>
+          <div class="text-sm opacity-80">+15.7% vs target</div>
+          <p-progressBar [value]="115" class="mt-2" [showValue]="false" styleClass="h-1"></p-progressBar>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</div>
+
+<!-- Preview Dialog -->
+<p-dialog [(visible)]="isPreviewVisible" 
+          [style]="{width: '95vw', maxWidth: '1400px', height: '90vh'}" 
+          [modal]="true" 
+          styleClass="p-fluid"
+          [closable]="true"
+          (onHide)="closePreview()">
+  
+  <ng-template pTemplate="header">
+    <div class="flex items-center justify-between w-full">
+      <div>
+        <h3 class="text-xl font-semibold text-gray-900">{{selectedTemplate?.name}}</h3>
+        <p class="text-gray-600">{{selectedTemplate?.desc}}</p>
+      </div>
+      <div class="flex items-center space-x-2">
+        <span class="text-sm text-gray-500">
+          Template {{selectedTemplateId}} of {{templates.length}}
+        </span>
+        <button pButton 
+                icon="pi pi-download" 
+                label="Use This Template" 
+                class="p-button-primary">
+        </button>
+      </div>
+    </div>
+  </ng-template>
+
+  <div *ngIf="selectedTemplate" class="preview-content h-full overflow-auto">
+    <!-- Mock Report Preview -->
+    <div class="bg-white rounded-xl border border-gray-200 p-6">
+      <!-- Report Header -->
+      <div class="flex justify-between items-start mb-8">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900">{{selectedTemplate.name}}</h2>
+          <p class="text-gray-600">Q3 2024 • Generated on {{today | date:'mediumDate'}}</p>
+          <div *ngIf="selectedTemplate.id === 1" class="flex items-center space-x-2 mt-2">
+            <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">Google Ads</span>
+            <span class="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded-full">Meta Ads</span>
+            <span class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">Google Analytics</span>
+            <span class="text-xs px-2 py-1 bg-teal-100 text-teal-700 rounded-full">SEO</span>
+            <span class="text-xs px-2 py-1 bg-cyan-100 text-cyan-700 rounded-full">Email</span>
+            <span class="text-xs px-2 py-1 bg-pink-100 text-pink-700 rounded-full">Social Media</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <div class="text-lg font-semibold text-gray-900">
+            Performance Score: 92%
+          </div>
+          <div class="text-sm text-green-600">+12% vs last period</div>
+        </div>
+      </div>
+
+      <!-- Template-specific KPIs -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 mb-8">
+        <div *ngFor="let metric of getMetricsArray(selectedTemplate.metrics)" 
+             class="text-center p-4 rounded-lg border border-gray-100 bg-white">
+          <div class="text-xl font-bold text-gray-900 mb-1">
+            {{formatMetricValue(metric.key, metric.value.value)}}
+          </div>
+          <div class="text-sm text-gray-600">
+            {{formatMetricKey(metric.key)}}
+          </div>
+          <div class="text-green-600 text-xs mt-1 flex items-center justify-center">
+            <i [class]="getTrendIcon(metric.value.trend) + ' mr-1'"></i>
+            {{metric.value.trend >= 0 ? '+' : ''}}{{metric.value.trend}}%
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Performance Trend -->
+        <div class="bg-gray-50 rounded-lg p-4">
+          <h4 class="font-semibold text-gray-900 mb-4">Performance Trends</h4>
+          <div class="h-80">
+            <p-chart type="line" [data]="lineChartData" [options]="lineChartOptions"></p-chart>
+          </div>
+        </div>
+
+        <!-- Channel Performance -->
+        <div class="bg-gray-50 rounded-lg p-4">
+          <h4 class="font-semibold text-gray-900 mb-4" *ngIf="selectedTemplate.id === 1">Channel Conversions</h4>
+          <h4 class="font-semibold text-gray-900 mb-4" *ngIf="selectedTemplate.id !== 1">Performance Overview</h4>
+          <div class="h-80">
+            <p-chart type="bar" [data]="barChartData" [options]="barChartOptions"></p-chart>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Charts for Unified Report -->
+      <div *ngIf="selectedTemplate.id === 1" class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Traffic Sources -->
+        <div class="bg-gray-50 rounded-lg p-4">
+          <h4 class="font-semibold text-gray-900 mb-4">Traffic Distribution</h4>
+          <div class="h-80">
+            <p-chart type="pie" [data]="pieChartData" [options]="pieChartOptions"></p-chart>
+          </div>
+        </div>
+
+        <!-- Platform ROAS -->
+        <div class="bg-gray-50 rounded-lg p-4">
+          <h4 class="font-semibold text-gray-900 mb-4">Platform ROAS Comparison</h4>
+          <div class="h-80">
+            <p-chart type="bar" [data]="platformChartData" [options]="platformChartOptions"></p-chart>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Insights -->
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg p-6 mb-6">
+        <h4 class="font-semibold text-gray-900 mb-4">Key Insights & Recommendations</h4>
+        <div class="space-y-3">
+          <div class="flex items-start space-x-3">
+            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+              <i class="pi pi-check text-green-600 text-sm"></i>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gray-900" *ngIf="selectedTemplate.id === 1">Strong cross-channel performance</p>
+              <p class="text-sm font-medium text-gray-900" *ngIf="selectedTemplate.id !== 1">Strong performance in {{selectedTemplate.category}}</p>
+              <p class="text-xs text-gray-600">All key metrics are exceeding targets with positive growth trends across platforms.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+              <i class="pi pi-chart-line text-blue-600 text-sm"></i>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Opportunities identified</p>
+              <p class="text-xs text-gray-600" *ngIf="selectedTemplate.id === 1">Consider reallocating budget from underperforming channels to top performers.</p>
+              <p class="text-xs text-gray-600" *ngIf="selectedTemplate.id !== 1">Optimization opportunities available in current campaign structure.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
+              <i class="pi pi-lightbulb text-purple-600 text-sm"></i>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Next steps recommended</p>
+              <p class="text-xs text-gray-600" *ngIf="selectedTemplate.id === 1">Scale successful campaigns and test new audience segments across platforms.</p>
+              <p class="text-xs text-gray-600" *ngIf="selectedTemplate.id !== 1">Implement A/B testing and optimize based on performance data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Sources -->
+      <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+        <h4 class="font-semibold text-gray-900 mb-3">Data Sources</h4>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="flex items-center space-x-2 p-2 bg-white rounded border" *ngIf="selectedTemplate.id === 1 || selectedTemplate.id === 2">
+            <i class="pi pi-google text-red-600"></i>
+            <span class="text-sm">Google Ads</span>
+          </div>
+          <div class="flex items-center space-x-2 p-2 bg-white rounded border" *ngIf="selectedTemplate.id === 1 || selectedTemplate.id === 3">
+            <i class="pi pi-facebook text-blue-600"></i>
+            <span class="text-sm">Meta Ads</span>
+          </div>
+          <div class="flex items-center space-x-2 p-2 bg-white rounded border" *ngIf="selectedTemplate.id === 1 || selectedTemplate.id === 4">
+            <i class="pi pi-chart-line text-green-600"></i>
+            <span class="text-sm">Google Analytics</span>
+          </div>
+          <div class="flex items-center space-x-2 p-2 bg-white rounded border" *ngIf="selectedTemplate.id === 1 || selectedTemplate.id === 5">
+            <i class="pi pi-search text-teal-600"></i>
+            <span class="text-sm">SEO Tools</span>
+          </div>
+          <div class="flex items-center space-x-2 p-2 bg-white rounded border" *ngIf="selectedTemplate.id === 1 || selectedTemplate.id === 6">
+            <i class="pi pi-envelope text-cyan-600"></i>
+            <span class="text-sm">Email Platform</span>
+          </div>
+          <div class="flex items-center space-x-2 p-2 bg-white rounded border" *ngIf="selectedTemplate.id === 1 || selectedTemplate.id === 7">
+            <i class="pi pi-share-alt text-pink-600"></i>
+            <span class="text-sm">Social Media</span>
+          </div>
+          <div class="flex items-center space-x-2 p-2 bg-white rounded border" *ngIf="selectedTemplate.id === 1">
+            <i class="pi pi-shopping-cart text-orange-600"></i>
+            <span class="text-sm">E-commerce</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <div class="flex justify-between w-full items-center">
+      <button pButton 
+              icon="pi pi-arrow-left" 
+              label="Previous Template" 
+              class="p-button-outlined p-button-secondary"
+              (click)="previousTemplate()">
+      </button>
+      
+      <div class="flex items-center space-x-2">
+        <span class="text-sm text-gray-500">
+          {{selectedTemplate?.name}}
+        </span>
+      </div>
+
+      <div class="space-x-2">
+        <button pButton 
+                icon="pi pi-times" 
+                label="Cancel" 
+                class="p-button-outlined p-button-secondary"
+                (click)="closePreview()">
+        </button>
+        <button pButton 
+                icon="pi pi-check" 
+                label="Select Template" 
+                class="p-button-primary">
+        </button>
+        <button pButton 
+                icon="pi pi-arrow-right" 
+                label="Next Template" 
+                class="p-button-outlined p-button-secondary"
+                (click)="nextTemplate()">
+        </button>
+      </div>
+    </div>
+  </ng-template>
+</p-dialog>
