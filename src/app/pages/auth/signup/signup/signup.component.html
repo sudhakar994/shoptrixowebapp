@@ -12,22 +12,23 @@
   <body class="bg-gray-100 flex items-center justify-center min-h-screen">
     <div class="w-full max-w-4xl bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row">
       <div class="md:w-1/2">
-        <img src="assets/images/bannerhelloemail.png" alt="Banner" class="w-full h-full object-cover" />
+        <img src="assets/images/shoptrix-banner.png" alt="Banner" class="w-full h-full object-cover" />
       </div>
 
       <div class="md:w-1/2 p-8 flex flex-col justify-center">
         <div class="flex justify-center mb-4">
-          <img src="assets/images/helloemaillogo.png" alt="Logo" class="h-20 md:h-24" />
+          <img src="assets/images/shoptrix-logo.png" alt="Logo" class="h-20 md:h-24" />
         </div>
 
         <h2 class="text-2xl font-bold text-center mb-6">Create Account</h2>
+                <p-message *ngIf="isShowMessage"  severity="success">{{message}}</p-message>
 
         <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="space-y-6">
 
           <!-- Full Name Field -->
           <div class="space-y-1">
             <div class="p-float-label">
-              <input id="name" type="text" pInputText class="w-full border border-gray-300 rounded-md" 
+              <input (focus)="isShowMessage = false" id="name" type="text" pInputText class="w-full border border-gray-300 rounded-md" 
                      formControlName="name" [ngClass]="{'border-red-500': submitted && f['name'].errors}" />
               <label for="name">Full Name</label>
             </div>
@@ -63,24 +64,6 @@
             </div>
           </div>
 
-          <!-- Role Field -->
-          <div class="space-y-1">
-            <div class="p-float-label">
-              <p-dropdown 
-                inputId="role"
-                [options]="roles" 
-                optionLabel="label" 
-                formControlName="role"
-                class="w-full border border-gray-300 rounded-md"
-                [ngClass]="{'p-invalid': submitted && f['role'].errors}"
-                placeholder="Select Role">
-              </p-dropdown>
-              <label for="role">I am a</label>
-            </div>
-            <div *ngIf="submitted && f['role'].errors" class="text-red-500 text-sm ml-1">
-              <div *ngIf="f['role'].errors['required']">Role is required</div>
-            </div>
-          </div>
 
           <!-- Terms Checkbox -->
           <div class="space-y-1">

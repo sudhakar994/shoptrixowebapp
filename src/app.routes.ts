@@ -14,7 +14,6 @@ import { AddnewclientComponent } from './app/pages/dashboard/addnewclient/addnew
 import { ClientreportsComponent } from './app/pages/dashboard/clientreports/clientreports.component';
 import { ReportTemplateComponent } from './app/pages/dashboard/report-template/report-template.component';
 import { CampaignreportsComponent } from './app/pages/dashboard/campaignreports/campaignreports.component';
-import { OnboardingInviteComponent } from './app/pages/dashboard/onboarding-invite-component/onboarding-invite-component.component';
 import { ClientonboardingComponent } from './app/pages/dashboard/clientonboarding/clientonboarding.component';
 import { TaskWorkflowComponent } from './app/pages/dashboard/task-workflow/task-workflow.component';
 

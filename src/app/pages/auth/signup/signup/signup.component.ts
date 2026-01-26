@@ -12,11 +12,12 @@ import { LocalStorageService } from '../../../../core/services/local-storage.ser
 import { AlertService } from '../../../../core/alert/alert.service';
 import { AlertMessages } from '../../../../core/alert/alert-messages';
 import { DropdownModule } from 'primeng/dropdown';
+import { Message } from 'primeng/message';
 
 @Component({
   selector: 'app-signup',
   standalone:true,
-      imports: [ButtonModule, CheckboxModule, InputTextModule, PasswordModule, FormsModule, RouterModule, DropdownModule, RippleModule,ReactiveFormsModule,CommonModule],
+      imports: [Message, ButtonModule, CheckboxModule, InputTextModule, PasswordModule, FormsModule, RouterModule, DropdownModule, RippleModule,ReactiveFormsModule,CommonModule],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.scss'
 })
@@ -24,6 +25,8 @@ export class SignupComponent {
   signupForm!: FormGroup;
   submitted = false;
   isLoading = false;
+   isShowMessage = false;
+ message:string= "";
   roles = [
     { label: 'HR', value: 1 },
     { label: 'Employee', value: 2}
@@ -37,7 +40,6 @@ export class SignupComponent {
         email: ['', [Validators.required, Validators.email]],
         password: ['', [Validators.required, Validators.minLength(6)]],
         terms: [false, [Validators.requiredTrue]],
-        role: [null, Validators.required], 
       },
     );
   }
@@ -63,6 +65,7 @@ export class SignupComponent {
   onSubmit(): void {
     debugger;
     this.submitted = true;
+          this.isShowMessage = false;
 
     if (this.signupForm.invalid) {
       return;
@@ -70,7 +73,7 @@ export class SignupComponent {
 
     this.isLoading = true;
 
-    var signUpRequest = { UserName: this.signupForm.controls['name'].value, Email: this.signupForm.controls['email'].value, Password: this.signupForm.controls['password'].value,RoleId: this.signupForm.controls['role'].value.value};
+    var signUpRequest = { UserName: this.signupForm.controls['name'].value, Email: this.signupForm.controls['email'].value, Password: this.signupForm.controls['password'].value};
 
     this.apiService.post("api/user/register",signUpRequest).subscribe((res: any) => {
       if(res != null && res.Status == "Success" && res.JwtToken != ""){
@@ -81,19 +84,19 @@ export class SignupComponent {
       }
       else if(res != null && res.Status == "Verified"){
           this.signupForm.enable();
-
+          this.isLoading = false;
           // Reset the form
           this.signupForm.reset();
-          this.alertService.showAlert(AlertMessages.Warning.EmailAlreadyRegistered, "warn")
+          this.isShowMessage = true;
+          this.message = AlertMessages.Warning.EmailAlreadyRegistered;
       }
       else{
           this.signupForm.enable();
-
+          this.isShowMessage = true;
+          this.isLoading = false;
           // Reset the form
           this.signupForm.reset();
-
-          this.alertService.showAlert(AlertMessages.Warning.ErrorOccured, "warn")
-
+          this.message = AlertMessages.Warning.ErrorOccured;
       }
       
   });   

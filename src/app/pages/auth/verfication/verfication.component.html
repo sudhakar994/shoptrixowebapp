@@ -12,12 +12,12 @@
   <body class="bg-gray-100 flex items-center justify-center min-h-screen">
     <div class="w-full max-w-4xl bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row">
       <div class="md:w-1/2">
-        <img src="assets/images/bannerhelloemail.png" alt="Banner" class="w-full h-full object-cover" />
+        <img src="assets/images/shoptrix-banner.png" alt="Banner" class="w-full h-full object-cover" />
       </div>
 
       <div class="md:w-1/2 p-8 flex flex-col justify-center">
         <div class="flex justify-center mb-4">
-          <img src="assets/images/helloemaillogo.png" alt="Logo" class="h-20 md:h-24" />
+          <img src="assets/images/shoptrix-logo.png" alt="Logo" class="h-20 md:h-24" />
         </div>
 
         <h2 class="text-2xl font-bold text-center mb-6">Email Verification</h2>
@@ -26,11 +26,12 @@
           <p class="text-center text-gray-600 text-sm mb-4">
             Please enter the 6-digit code sent to your email.
           </p>
+                             <p-message *ngIf="isShowMessage"  severity="success">{{message}}</p-message>
 
           <!-- Verification Code Input with error below -->
           <div class="space-y-1">
             <div class="p-float-label">
-              <input id="code" maxlength="6" type="text" pInputText
+              <input (focus)="isShowMessage = false" id="code" maxlength="6" type="text" pInputText
                      class="p-inputtext w-full border border-gray-300 rounded-md text-center tracking-widest text-lg"
                      formControlName="code"
                      [ngClass]="{
@@ -56,7 +57,7 @@
 
         <p class="mt-6 text-center text-sm text-gray-600">
           Didn't receive the code?
-          <a href="#" (click)="resendCode()" class="text-blue-500 hover:underline">Resend</a>
+          <a href="javascript:void(0)" (click)="resendCode()" class="text-blue-500 hover:underline">Resend</a>
         </p>
       </div>
     </div>

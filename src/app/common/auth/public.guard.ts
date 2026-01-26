@@ -8,10 +8,11 @@ export class PublicGuard implements CanActivate {
   constructor(private router: Router) {}
 
   canActivate(): boolean {
+    debugger;
     const token = localStorage.getItem('JwtToken');
     if (token && !this.isTokenExpired(token)) {
       // If token is valid, redirect to dashboard
-      this.router.navigate(['/dashboard/builder']);
+      this.router.navigate(['/dashboard/client-management']);
       return false;
     }
     return true; // Allow access to guest page

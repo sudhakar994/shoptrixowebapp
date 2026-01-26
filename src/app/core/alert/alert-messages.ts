@@ -24,7 +24,10 @@ export const AlertMessages = {
     WrongCredential:'Wrong email or password',
     EmailAlreadyRegistered:'Email is already register with us',
     InvalidVerificationCode:'Invalid verification code',
-    InvalidCredentials:'Incorrect username or password. Please try again.'
+    InvalidCredentials:'Incorrect username or password. Please try again.',
+    VerificationCodeSent:'A verification code has been sent to your email.',
+    ForgotPassword:`We’ve sent password reset instructions to your email. Please check your inbox or spam folder`,
+    EmailNotRegistered:'This email is not registered with us. Please sign up to continue.'
   },
 
   Error: {

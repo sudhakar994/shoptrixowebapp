@@ -14,7 +14,7 @@ export default [
     { path: 'error', component: ErrorComponent },
     { path: 'login', component: LoginComponent ,canActivate: [PublicGuard]},
     { path: 'signup', component: SignupComponent,canActivate: [PublicGuard] },
-    { path: 'verification', component: VerficationComponent,canActivate: [PublicGuard] },
+    { path: 'verification', component: VerficationComponent},
     {path:'forgot-password',component:ForgotpasswordComponent,canActivate: [PublicGuard]},
     {path:'reset-password',component:ResetpasswordComponent,canActivate: [PublicGuard]}
 ] as Routes;
